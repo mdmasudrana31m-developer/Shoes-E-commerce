@@ -31,7 +31,12 @@ export const addProduct = async (req, res) => {
     try {
         const { img, brand, title, rating, reviews, sellPrice, orders, mrp, discount } = req.body;
 
+        if (!img || !brand || !title || !rating || !reviews || !sellPrice || !orders || !mrp || !discount) {
+            return res.status(400).json({ message: "All fields are required." });
+        }
+        
         const newProduct = await Products.create({ img, brand, title, rating, reviews, sellPrice, orders, mrp, discount });
+        newProduct.save();
         return res.status(201).json({ message: "Product created successfully", product: newProduct });
     } catch (error) {
         console.error(`Error while adding product: ${error.message}`);

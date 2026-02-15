@@ -12,6 +12,11 @@ app.use(cors());
 
 app.use(express.json());
 
+app.use("/api", router);
+app.get('/', (req, res)=> {
+    res.send("Welcome to ShoeVista API");
+})
+
 const PORT = process.env.PORT || 5000;
 
 const connectDB = async () => {
@@ -28,7 +33,7 @@ const startServer = async () => {
   try {
     await connectDB();
     app.listen(PORT, () => {
-      console.log(`App is listening on port ${PORT}`);
+      console.log(`App is listening on port http://localhost:${PORT}`);
     });
   } catch (error) {
     console.error(`Error starting server: ${error.message}`);
